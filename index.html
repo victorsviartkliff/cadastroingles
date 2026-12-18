@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro – Aulas de Inglês 2027</title>
+<style>
+:root{
+  --primary:#4f46e5;--primary-2:#7c3aed;--primary-soft:#eef2ff;--primary-line:#c7d2fe;
+  --bg:#f5f3ff;--card:#ffffff;--text:#1e1b4b;--muted:#6b7280;--border:#e2e8f0;--field:#ffffff;
+  --ok:#059669;--ok-soft:#ecfdf5;--err:#dc2626;--shadow:0 10px 30px -12px rgba(79,70,229,.25);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);line-height:1.5;
+  background:radial-gradient(1200px 600px at 10% -10%,#e0e7ff 0,transparent 60%),radial-gradient(900px 500px at 110% 10%,#fae8ff 0,transparent 55%),var(--bg);min-height:100vh}
+.wrap{max-width:780px;margin:0 auto;padding:32px 16px 64px}
+header{position:relative;overflow:hidden;text-align:center;color:#fff;border-radius:22px;padding:40px 24px;margin-bottom:24px;
+  background:linear-gradient(135deg,var(--primary) 0%,var(--primary-2) 100%);box-shadow:var(--shadow)}
+header::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.1);right:-80px;top:-100px}
+header h1{margin:0 0 8px;font-size:2rem;letter-spacing:-.02em;position:relative;z-index:1}
+header p{margin:0;opacity:.92;position:relative;z-index:1}
+.card{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -12px rgba(15,23,42,.12);margin-bottom:18px;border:1px solid rgba(226,232,240,.7)}
+.card h2{font-size:1.05rem;margin:0 0 16px;color:var(--text);display:flex;align-items:center;gap:10px}
+.card h2::before{content:attr(data-n);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--primary-soft);color:var(--primary);font-size:.85rem;font-weight:800;flex-shrink:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}
+.full{grid-column:1/-1}
+label,.lbl{display:block;font-size:.88rem;font-weight:600;margin-bottom:6px;color:#374151}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--border);border-radius:12px;font:inherit;font-size:.95rem;background:#fff;color:var(--text);transition:border-color .15s,box-shadow .15s,background .15s;appearance:auto}
+input:hover,select:hover,textarea:hover{border-color:#cbd5e1}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-soft)}
+input[type=checkbox],input[type=radio]{width:18px;height:18px;margin:0;accent-color:var(--primary);cursor:pointer}
+textarea{min-height:96px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{display:flex;align-items:center;gap:8px;border:1.5px solid var(--border);border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:500;font-size:.93rem;background:#fff;transition:all .15s;margin:0;color:var(--text)}
+.opt:hover{border-color:var(--primary-line);background:#fafaff}
+.opt:has(input:checked){border-color:var(--primary);background:var(--primary-soft);color:var(--primary);font-weight:600}
+.hint{font-size:.82rem;color:var(--muted);margin:6px 0 0}
+.price{background:linear-gradient(135deg,#eef2ff 0%,#f5f3ff 100%);border:1.5px solid var(--primary-line);border-radius:16px;padding:20px}
+.price .big{font-size:2rem;font-weight:800;color:var(--primary);letter-spacing:-.02em}
+.price .big span{font-size:.95rem;font-weight:500;color:var(--muted)}
+.price .row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:.93rem;border-top:1px dashed var(--primary-line)}
+.price .row:first-of-type{border-top:0}
+.price .hint{margin-top:12px}
+button{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border:0;border-radius:12px;padding:13px 22px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 8px 18px -8px rgba(79,70,229,.6);transition:transform .1s,box-shadow .15s,filter .15s}
+button:hover{filter:brightness(1.05);box-shadow:0 12px 22px -8px rgba(79,70,229,.7)}
+button:active{transform:translateY(1px)}
+button.sec{background:#fff;color:var(--text);border:1.5px solid var(--border);box-shadow:none}
+button.sec:hover{background:#f8fafc;border-color:var(--primary-line)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:16px}
+.actions .primary-wide{width:100%}
+.hidden{display:none!important}
+.err{color:var(--err);font-size:.92rem;margin:14px 0 0;min-height:1.2em;font-weight:600;text-align:center}
+.resumo{white-space:pre-wrap;background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:18px;font-size:.85rem;max-height:460px;overflow:auto;font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.6}
+.aceite{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:.93rem;background:var(--ok-soft);border-color:#a7f3d0}
+.aceite input{margin-top:3px}
+.aceite label{color:var(--text)}
+.card h2{letter-spacing:.01em}
+#resultado h2{color:var(--ok)}
+#resultado h2::before{background:var(--ok-soft);color:var(--ok);content:"✓"}
+.result-ok{font-size:.95rem;color:var(--text)}
+.incl{background:var(--ok-soft);border:1px solid #a7f3d0;border-radius:14px;padding:14px 18px;margin-bottom:18px;font-size:.92rem}
+.incl strong{color:var(--ok)}
+.incl ul{margin:8px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+.incl li::before{content:"✓ ";color:var(--ok);font-weight:800}
+.addon{background:var(--field);border:1.5px dashed var(--primary-line);border-radius:14px;padding:16px}
+.addon .lbl{color:var(--text)}
+.intens-bar{display:flex;gap:8px;margin:4px 0 6px}
+.seg{flex:1;height:18px;border-radius:999px;background:var(--border);cursor:pointer;transition:background .15s,transform .1s}
+.seg:hover{transform:scaleY(1.2)}
+.seg.on{background:linear-gradient(90deg,var(--primary),var(--primary-2))}
+.intens-scale{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+@media(max-width:600px){
+  .incl ul{grid-template-columns:1fr}
+  .grid,.grid3{grid-template-columns:1fr}
+  header{padding:30px 18px}
+  header h1{font-size:1.6rem}
+  .card{padding:18px}
+  .actions button{flex:1 1 auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Aulas de Inglês – 2027</h1>
+<p>Preencha seu cadastro, escolha a quantidade de aulas e veja o valor na hora.</p>
+</header>
+
+<form id="form" novalidate>
+
+<section class="card">
+<h2 data-n="1">Dados pessoais</h2>
+<div class="grid">
+<div class="full"><label for="nome">Nome completo *</label><input id="nome" autocomplete="name"></div>
+<div class="full">
+<span class="lbl">Você é menor de 18 anos? *</span>
+<div class="opts">
+<label class="opt"><input type="radio" name="menor" value="Sim"> Sim</label>
+<label class="opt"><input type="radio" name="menor" value="Não"> Não</label>
+</div>
+</div>
+<div><label for="telefone">WhatsApp *</label><input type="tel" id="telefone" placeholder="(00) 00000-0000" autocomplete="tel"></div>
+<div><label for="email">E-mail *</label><input type="email" id="email" autocomplete="email"></div>
+<div class="full grid3">
+<div><label for="cidade">Cidade de residência *</label><input id="cidade"></div>
+<div><label for="estado">Estado *</label><input id="estado"></div>
+<div><label for="pais">País *</label><input id="pais" value="Brasil"></div>
+</div>
+<div id="responsavel" class="full hidden">
+<p class="hint" style="font-size:.9rem;color:var(--text);font-weight:600;margin:0 0 8px">Aluno menor de 18 anos: informe o responsável.</p>
+<div class="grid">
+<div><label for="resp_nome">Nome do responsável *</label><input id="resp_nome"></div>
+<div><label for="resp_tel">Telefone do responsável *</label><input id="resp_tel" type="tel"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2 data-n="2">Modalidade e perfil</h2>
+<div class="grid">
+<div class="full">
+<span class="lbl">Modalidade preferida *</span>
+<div class="opts">
+<label class="opt"><input type="radio" name="modalidade" value="Presencial"> Presencial</label>
+<label class="opt"><input type="radio" name="modalidade" value="Online"> Online</label>
+<label class="opt"><input type="radio" name="modalidade" value="Híbrido"> Híbrido</label>
+</div>
+</div>
+<div><label for="nivel">Seu nível de inglês *</label>
+<select id="nivel"><option value="">Selecione</option><option>Não sei (quero teste de nivelamento)</option><option>Iniciante</option><option>Básico</option><option>Intermediário</option><option>Avançado</option></select></div>
+<div><label for="objetivo">Principal objetivo *</label>
+<select id="objetivo"><option value="">Selecione</option><option>Trabalho / carreira</option><option>Viagem</option><option>Estudos / intercâmbio</option><option>Certificação (TOEFL, IELTS, etc.)</option><option>Conversação</option><option>Lazer / hobby</option><option>Outro</option></select></div>
+<div class="full">
+<span class="lbl">Dias de preferência</span>
+<div class="opts">
+<label class="opt"><input type="checkbox" name="dias" value="Segunda"> Seg</label>
+<label class="opt"><input type="checkbox" name="dias" value="Terça"> Ter</label>
+<label class="opt"><input type="checkbox" name="dias" value="Quarta"> Qua</label>
+<label class="opt"><input type="checkbox" name="dias" value="Quinta"> Qui</label>
+<label class="opt"><input type="checkbox" name="dias" value="Sexta"> Sex</label>
+<label class="opt"><input type="checkbox" name="dias" value="Sábado"> Sáb</label>
+</div>
+</div>
+<div class="full">
+<span class="lbl">Horário de preferência</span>
+<div class="opts">
+<label class="opt"><input type="checkbox" name="horario" value="Manhã"> Manhã</label>
+<label class="opt"><input type="checkbox" name="horario" value="Tarde"> Tarde</label>
+<label class="opt"><input type="checkbox" name="horario" value="Noite"> Noite</label>
+</div>
+</div>
+<div class="full">
+<span class="lbl">Já estudou inglês antes?</span>
+<div class="opts">
+<label class="opt"><input type="radio" name="ja_estudou" value="Sim"> Sim</label>
+<label class="opt"><input type="radio" name="ja_estudou" value="Não"> Não</label>
+</div>
+</div>
+<div class="full">
+<span class="lbl">Você gosta de fazer tarefas de casa? *</span>
+<p class="hint" style="margin:0 0 8px">Tem gente que não gosta, e isso é totalmente compreensível!</p>
+<div class="opts">
+<label class="opt"><input type="radio" name="gosta_tarefa" value="Sim"> Sim</label>
+<label class="opt"><input type="radio" name="gosta_tarefa" value="Não"> Não, prefiro sem</label>
+</div>
+<div id="intensidadeBox" class="hidden" style="margin-top:16px">
+<span class="lbl">Intensidade das tarefas: <strong id="intensLabel" style="color:var(--primary)">Moderada</strong></span>
+<div class="intens-bar" id="barra">
+<span class="seg" data-v="1"></span><span class="seg" data-v="2"></span><span class="seg" data-v="3"></span><span class="seg" data-v="4"></span><span class="seg" data-v="5"></span>
+</div>
+<div class="intens-scale"><span>Muito leve</span><span>Muito intensa</span></div>
+<input type="hidden" id="intensidade" value="3">
+</div>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2 data-n="3">Plano, valor e pagamento</h2>
+<div class="incl">
+<strong>Incluso em todos os planos:</strong>
+<ul>
+<li>Certificado autenticado</li>
+<li>Conversação</li>
+<li>Audição</li>
+<li>Provas</li>
+<li>Material digital</li>
+<li>Homeworks (tarefas)</li>
+<li>Nivelamento</li>
+</ul>
+</div>
+<div class="grid">
+<div><label for="mes">Mês de início em 2027 *</label>
+<select id="mes"><option value="">Selecione</option><option value="0">Janeiro</option><option value="1">Fevereiro</option><option value="2">Março</option><option value="3">Abril</option><option value="4">Maio</option><option value="5">Junho</option><option value="6">Julho</option><option value="7">Agosto</option><option value="8">Setembro</option><option value="9">Outubro</option><option value="10">Novembro</option><option value="11">Dezembro</option></select></div>
+<div><label for="aulas">Aulas por mês *</label>
+<select id="aulas"><option value="">Selecione</option><option value="1">1 aula</option><option value="2">2 aulas</option><option value="3">3 aulas</option><option value="4">4 aulas</option><option value="5">5 aulas</option><option value="6">6 aulas</option><option value="7">7 aulas</option><option value="8">8 aulas</option><option value="9">9 aulas</option><option value="10">10 aulas</option><option value="11">11 aulas</option><option value="12">12 aulas</option></select></div>
+<div><label for="dia_pagamento">Dia de pagamento (todo mês) *</label>
+<select id="dia_pagamento"><option value="">Selecione</option></select></div>
+<div><span class="lbl">Forma de pagamento *</span>
+<div class="opts">
+<label class="opt"><input type="radio" name="pagamento" value="Pix"> Pix</label>
+<label class="opt"><input type="radio" name="pagamento" value="Cartão"> Cartão</label>
+<label class="opt"><input type="radio" name="pagamento" value="Boleto"> Boleto</label>
+<label class="opt"><input type="radio" name="pagamento" value="Dinheiro"> Dinheiro</label>
+</div></div>
+<div><label for="moeda">Moeda de pagamento *</label>
+<select id="moeda"><option value="BRL">Real brasileiro (R$)</option><option value="USD">Dólar americano (US$)</option><option value="EUR">Euro (€)</option><option value="RUB">Rublo russo (₽)</option><option value="JPY">Iene japonês (¥)</option></select>
+<p class="hint" id="cotacaoInfo">Carregando cotação do dia…</p></div>
+<div class="full addon">
+<span class="lbl" id="prepLbl">Treino para viagens, trabalho e provas (TOEFL, TOEIC, Cambridge)</span>
+<p class="hint">Preparação específica para viagem, trabalho e exames. Você escolhe se quer durante todo o curso ou só em meses específicos.</p>
+<div class="opts" style="margin-top:10px">
+<label class="opt"><input type="radio" name="prep" value="Não quero" checked> Não quero</label>
+<label class="opt"><input type="radio" name="prep" value="Todo o curso"> Todo o curso</label>
+<label class="opt"><input type="radio" name="prep" value="Meses específicos"> Só em meses específicos</label>
+</div>
+<div id="prepMeses" class="opts hidden" style="margin-top:12px">
+<label class="opt"><input type="checkbox" name="prep_mes" value="0"> Jan</label>
+<label class="opt"><input type="checkbox" name="prep_mes" value="1"> Fev</label>
+<label class="opt"><input type="checkbox" name="prep_mes" value="2"> Mar</label>
+<label class="opt"><input type="checkbox" name="prep_mes" value="3"> Abr</label>
+<label class="opt"><input type="checkbox" name="prep_mes" value="4"> Mai</label>
+<label class="opt"><input type="checkbox" name="prep_mes" value="5"> Jun</label>
+<label class="opt"><input type="checkbox" name="prep_mes" value="6"> Jul</label>
+<label class="opt"><input type="checkbox" name="prep_mes" value="7"> Ago</label>
+<label class="opt"><input type="checkbox" name="prep_mes" value="8"> Set</label>
+<label class="opt"><input type="checkbox" name="prep_mes" value="9"> Out</label>
+<label class="opt"><input type="checkbox" name="prep_mes" value="10"> Nov</label>
+<label class="opt"><input type="checkbox" name="prep_mes" value="11"> Dez</label>
+</div>
+</div>
+<div class="full">
+<div class="price" id="preco"></div>
+</div>
+</div>
+</section>
+
+<section class="card aceite">
+<input type="checkbox" id="aceite">
+<label for="aceite" style="font-weight:500;margin:0">Declaro que as informações são verdadeiras e que concordo com a quantidade de aulas, o valor e o dia de pagamento escolhidos. *</label>
+</section>
+
+<p class="err" id="err"></p>
+<div class="actions"><button type="submit" class="primary-wide">Revisar e finalizar cadastro</button></div>
+</form>
+
+<section id="resultado" class="card hidden">
+<h2>Cadastro pronto ✅</h2>
+<p class="hint" style="font-size:.95rem;color:var(--text)">Confira os dados abaixo. Baixe o arquivo e envie ao professor, ou guarde-o como comprovante.</p>
+<div class="resumo" id="resumoTxt" style="margin-top:12px"></div>
+<div class="actions">
+<button type="button" class="sec" id="voltar">Editar</button>
+<button type="button" class="sec" id="copiar">Copiar texto</button>
+<button type="button" id="enviar">Enviar por e-mail ao professor</button>
+<button type="button" id="baixar">Baixar cadastro (.txt)</button>
+</div>
+</section>
+
+</div>
+
+<script>
+const PRECO_AULA = 80;      // valor de cada aula avulsa
+const PACOTE_QTD = 4;       // aulas por pacote
+const PACOTE_VALOR = 300;   // valor de cada pacote de 4 aulas no mês
+const MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+
+const $ = id => document.getElementById(id);
+const form = $('form');
+
+// Preços-base são em reais. brl() mostra o valor já convertido para a moeda escolhida.
+let TAXAS = null;      // 1 BRL = TAXAS[moeda] unidades da moeda
+let DATA_COT = '';
+
+function moedaAtual(){ return $('moeda').value || 'BRL'; }
+function fmt(v, m){
+  const dec = m === 'JPY' ? 0 : 2;
+  return new Intl.NumberFormat('pt-BR', {style:'currency', currency:m, minimumFractionDigits:dec, maximumFractionDigits:dec}).format(v);
+}
+function brl(v){
+  const m = moedaAtual();
+  if (m === 'BRL' || !TAXAS || !TAXAS[m]) return fmt(v, 'BRL');
+  return fmt(v * TAXAS[m], m);
+}
+
+function atualizarInfoCotacao(){
+  const m = moedaAtual(), el = $('cotacaoInfo');
+  if (!TAXAS){ el.textContent = 'Cotação indisponível agora: valores em reais (R$).'; return; }
+  if (m === 'BRL'){ el.textContent = 'Valores em reais (R$).'; return; }
+  el.textContent = `Cotação de ${DATA_COT}: 1 BRL = ${TAXAS[m].toFixed(4)} ${m}. Fonte: exchangerate-api.com`;
+}
+
+async function carregarCotacoes(){
+  try{
+    const r = await fetch('https://open.er-api.com/v6/latest/BRL');
+    const j = await r.json();
+    if (!r.ok || j.result !== 'success') throw new Error('cotação indisponível');
+    TAXAS = j.rates;
+    DATA_COT = j.time_last_update_utc;
+    for (const opt of $('moeda').options){
+      if (opt.value !== 'BRL' && !TAXAS[opt.value]) opt.disabled = true;
+    }
+  } catch(_){
+    TAXAS = null;
+    $('moeda').value = 'BRL';
+    for (const opt of $('moeda').options) if (opt.value !== 'BRL') opt.disabled = true;
+  }
+  renderPreco();
+}
+const radio = name => { const r = form.querySelector(`input[name="${name}"]:checked`); return r ? r.value : ''; };
+const marcados = name => [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(e => e.value);
+const texto = id => $(id).value.trim();
+
+// Preenche os dias de pagamento (1 a 28)
+(function(){
+  const sel = $('dia_pagamento');
+  for (let i = 1; i <= 28; i++) sel.add(new Option(`Dia ${i}`, i));
+})();
+
+
+// Cálculo do plano
+function resumoPlano(){
+  const n = parseInt($('aulas').value, 10);
+  const ini = parseInt($('mes').value, 10);
+  if (!n || isNaN(ini)) return null;
+  const meses = 12 - ini;                       // de o mês escolhido até dezembro/2027
+  const pacotes = Math.floor(n / PACOTE_QTD);
+  const avulsas = n % PACOTE_QTD;
+  const mensal = pacotes * PACOTE_VALOR + avulsas * PRECO_AULA;
+  const planoTotal = mensal * meses;
+  const prepMeses = prepMesesSelecionados(ini);
+  const prepValor = prepMeses * PREP_VALOR;
+  const total = planoTotal + prepValor;
+  const semDesc = n * PRECO_AULA * meses;
+  return {n, ini, meses, pacotes, avulsas, mensal, total, semDesc, economia: semDesc - planoTotal, prepMeses, prepValor};
+}
+
+// Treino para provas/viagem/trabalho: R$ 50 por mês escolhido
+const PREP_VALOR = 50;
+function prepMesesSelecionados(ini){
+  const op = radio('prep');
+  if (op === 'Todo o curso') return 12 - ini;
+  if (op === 'Meses específicos') return marcados('prep_mes').map(Number).filter(m => m >= ini).length;
+  return 0;
+}
+
+function sincronizarPrep(){
+  const ini = parseInt($('mes').value, 10);
+  const especificos = radio('prep') === 'Meses específicos';
+  $('prepMeses').classList.toggle('hidden', !especificos);
+  document.querySelectorAll('input[name="prep_mes"]').forEach(cb => {
+    const off = !isNaN(ini) && Number(cb.value) < ini;   // meses antes do início não contam
+    cb.disabled = off;
+    if (off) cb.checked = false;
+    cb.closest('label').style.opacity = off ? 0.4 : 1;
+  });
+}
+
+function renderPreco(){
+  atualizarInfoCotacao();
+  $('prepLbl').textContent = `Treino para viagens, trabalho e provas (TOEFL, TOEIC, Cambridge): +${brl(PREP_VALOR)} por mês`;
+  const p = resumoPlano();
+  if (!p){
+    $('preco').innerHTML = '<p class="hint" style="margin:0">Escolha o mês de início e a quantidade de aulas para ver o valor.</p>';
+    return;
+  }
+  $('preco').innerHTML = `
+    <div class="big">${brl(p.mensal)} <span style="font-size:.95rem;font-weight:500">por mês</span></div>
+    <div class="row"><span>Aulas por mês</span><span>${p.n} (${p.pacotes} pacote(s) de 4 + ${p.avulsas} avulsa(s))</span></div>
+    <div class="row"><span>Meses em 2027 (${MESES[p.ini]} a dezembro)</span><span>${p.meses}</span></div>
+    ${p.prepMeses > 0 ? `<div class="row"><span>Treino para provas (${p.prepMeses} mês(es) × ${brl(PREP_VALOR)})</span><span>${brl(p.prepValor)}</span></div>` : ''}
+    <div class="row"><strong>Total previsto em 2027</strong><strong>${brl(p.total)}</strong></div>
+    ${p.economia > 0 ? `<div class="row"><span>Sem o desconto seria</span><span>${brl(p.semDesc)}</span></div>
+    <div class="row"><span>Você economiza</span><strong style="color:var(--ok)">${brl(p.economia)}</strong></div>` : ''}
+    <p class="hint">Aula avulsa: ${brl(PRECO_AULA)}. Cada pacote de 4 aulas no mês: ${brl(PACOTE_VALOR)} (em vez de ${brl(PACOTE_QTD * PRECO_AULA)}).</p>`;
+}
+
+function atualizarResponsavel(){
+  $('responsavel').classList.toggle('hidden', radio('menor') !== 'Sim');
+}
+
+form.addEventListener('input', renderPreco);
+form.addEventListener('change', () => { sincronizarPrep(); sincronizarTarefa(); renderPreco(); atualizarResponsavel(); });
+
+// Tarefas de casa: barra de intensidade (1 a 5), visível só se o aluno gosta
+const NIVEIS_TAREFA = ['Muito leve','Leve','Moderada','Intensa','Muito intensa'];
+function renderIntensidade(){
+  const v = parseInt($('intensidade').value, 10);
+  document.querySelectorAll('#barra .seg').forEach(s => s.classList.toggle('on', Number(s.dataset.v) <= v));
+  $('intensLabel').textContent = NIVEIS_TAREFA[v - 1];
+}
+document.querySelectorAll('#barra .seg').forEach(s => s.addEventListener('click', () => {
+  $('intensidade').value = s.dataset.v;
+  renderIntensidade();
+}));
+function sincronizarTarefa(){
+  $('intensidadeBox').classList.toggle('hidden', radio('gosta_tarefa') !== 'Sim');
+}
+
+// Validação
+const OBRIGATORIOS = [
+  ['nome','Nome completo'], ['telefone','WhatsApp'],
+  ['email','E-mail'], ['cidade','Cidade'], ['estado','Estado'], ['pais','País'],
+  ['nivel','Nível de inglês'], ['objetivo','Objetivo'],
+  ['mes','Mês de início'], ['aulas','Aulas por mês'], ['dia_pagamento','Dia de pagamento']
+];
+
+function validar(){
+  const falhas = [];
+  for (const [id, nome] of OBRIGATORIOS) if (!texto(id)) falhas.push(nome);
+  if (!radio('modalidade')) falhas.push('Modalidade');
+  if (!radio('pagamento')) falhas.push('Forma de pagamento');
+  if (!radio('gosta_tarefa')) falhas.push('Se gosta de tarefas de casa');
+  if (radio('prep') === 'Meses específicos' && marcados('prep_mes').length === 0) falhas.push('Meses do treino para provas');
+  if (texto('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(texto('email'))) falhas.push('E-mail válido');
+  if (!radio('menor')) falhas.push('Se é menor de 18 anos');
+  if (radio('menor') === 'Sim'){
+    if (!texto('resp_nome')) falhas.push('Nome do responsável');
+    if (!texto('resp_tel')) falhas.push('Telefone do responsável');
+  }
+  if (!$('aceite').checked) falhas.push('Aceite das condições');
+  return falhas;
+}
+
+function montarTexto(){
+  const p = resumoPlano();
+  const menor = radio('menor') === 'Sim';
+  const L = [];
+  L.push('CADASTRO – AULAS DE INGLÊS 2027');
+  L.push('Gerado em: ' + new Date().toLocaleString('pt-BR'));
+  L.push('');
+  L.push('DADOS PESSOAIS');
+  L.push('Nome: ' + texto('nome'));
+  L.push('WhatsApp: ' + texto('telefone'));
+  L.push('E-mail: ' + texto('email'));
+  L.push('Cidade: ' + texto('cidade') + ' | Estado: ' + texto('estado') + ' | País: ' + texto('pais'));
+  L.push('');
+  L.push('AULAS');
+  L.push('Modalidade: ' + radio('modalidade'));
+  L.push('Nível: ' + $('nivel').value);
+  L.push('Objetivo: ' + $('objetivo').value);
+  L.push('Dias de preferência: ' + (marcados('dias').join(', ') || '-'));
+  L.push('Horário de preferência: ' + (marcados('horario').join(', ') || '-'));
+  L.push('Já estudou inglês antes: ' + (radio('ja_estudou') || '-'));
+  L.push('Gosta de tarefas de casa: ' + (radio('gosta_tarefa') === 'Sim'
+    ? 'Sim, intensidade ' + NIVEIS_TAREFA[parseInt($('intensidade').value, 10) - 1] + ' (' + $('intensidade').value + '/5)'
+    : radio('gosta_tarefa') === 'Não' ? 'Não' : '-'));
+  L.push('');
+  L.push('PLANO E PAGAMENTO');
+  L.push('Início: ' + MESES[p.ini] + ' de 2027 (até dezembro: ' + p.meses + ' mês(es))');
+  L.push('Aulas por mês: ' + p.n + ' (pacotes de 4: ' + p.pacotes + ' | avulsas: ' + p.avulsas + ')');
+  L.push('Valor mensal: ' + brl(p.mensal));
+  L.push('Total previsto em 2027: ' + brl(p.total) + (p.economia > 0 ? ' (economia de ' + brl(p.economia) + ' em relação às aulas avulsas)' : ''));
+  L.push('Dia de pagamento: todo dia ' + $('dia_pagamento').value);
+  L.push('Forma de pagamento: ' + radio('pagamento'));
+  const mo = moedaAtual();
+  L.push('Moeda de pagamento: ' + mo + (TAXAS && mo !== 'BRL' ? ' (1 BRL = ' + TAXAS[mo].toFixed(4) + ' ' + mo + ', cotação de ' + DATA_COT + ')' : ''));
+  L.push('Treino para provas/viagem/trabalho (' + brl(PREP_VALOR) + '/mês): ' + (
+    p.prepMeses === 0 ? 'Não' :
+    radio('prep') === 'Todo o curso' ? 'Todo o curso (' + p.prepMeses + ' meses)' :
+    'Meses: ' + marcados('prep_mes').map(Number).filter(m => m >= p.ini).map(m => MESES[m]).join(', ')
+  ));
+  L.push('');
+  if (menor){
+    L.push('RESPONSÁVEL (aluno menor de 18 anos)');
+    L.push('Nome: ' + texto('resp_nome'));
+    L.push('Telefone: ' + texto('resp_tel'));
+    L.push('');
+  }
+  L.push('Aceite das condições: Sim');
+  return L.join('\n');
+}
+
+let textoAtual = '';
+let nomeArquivo = 'cadastro.txt';
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const falhas = validar();
+  if (falhas.length){
+    $('err').textContent = 'Preencha: ' + falhas.join(', ') + '.';
+    document.querySelector('#err').scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  $('err').textContent = '';
+  textoAtual = montarTexto();
+  const slug = texto('nome').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+                 .replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_|_$/g,'').toLowerCase() || 'aluno';
+  nomeArquivo = 'cadastro_ingles_2027_' + slug + '.txt';
+  $('resumoTxt').textContent = textoAtual;
+  form.classList.add('hidden');
+  $('resultado').classList.remove('hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+$('voltar').addEventListener('click', () => {
+  $('resultado').classList.add('hidden');
+  form.classList.remove('hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+$('copiar').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(textoAtual); $('copiar').textContent = 'Copiado!'; }
+  catch(_) { alert('Não foi possível copiar. Selecione o texto e copie manualmente.'); }
+  setTimeout(() => $('copiar').textContent = 'Copiar texto', 2000);
+});
+
+// Download: usa o recurso do Claude quando a página está no artifact;
+// fora dele (arquivo local), baixa o .txt diretamente.
+$('baixar').addEventListener('click', async () => {
+  if (typeof claude !== 'undefined' && claude && claude.use){
+    let downloads = null;
+    try { downloads = await claude.use('downloads'); } catch(_) {}
+    if (downloads){
+      try { await downloads.save({filename: nomeArquivo, data: textoAtual}); }
+      catch(_) { alert('O download não foi concluído. Tente novamente ou use "Copiar texto".'); }
+      return;
+    }
+  }
+  const blob = new Blob([textoAtual], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = nomeArquivo;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+// Envio por e-mail via Web3Forms (grátis). Troque pela sua chave em https://web3forms.com
+const WEB3FORMS_KEY = 'f960efda-ba59-40ae-81f4-b590530123b3';
+
+$('enviar').addEventListener('click', async () => {
+  if (WEB3FORMS_KEY.startsWith('COLE_AQUI')){
+    alert('Envio por e-mail ainda não configurado. Peça a chave no Web3Forms e cole em WEB3FORMS_KEY.');
+    return;
+  }
+  const btn = $('enviar');
+  btn.disabled = true; btn.textContent = 'Enviando…';
+  try{
+    const r = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: 'Novo cadastro – Aulas de Inglês 2027 – ' + texto('nome'),
+        from_name: 'Cadastro de aulas de inglês',
+        message: textoAtual
+      })
+    });
+    const j = await r.json();
+    if (!r.ok || !j.success) throw new Error(j.message || 'erro desconhecido');
+    btn.textContent = 'Enviado ✓';
+  } catch(e){
+    alert('Não foi possível enviar: ' + e.message + '. Use "Baixar cadastro" e envie o arquivo manualmente.');
+    btn.disabled = false; btn.textContent = 'Enviar por e-mail ao professor';
+  }
+});
+
+renderPreco();
+carregarCotacoes();
+renderIntensidade();
+sincronizarTarefa();
+</script>
+</body>
+</html>
